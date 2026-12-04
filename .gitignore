@@ -1,0 +1,4 @@
+# 建置中間產物，重跑 build_web_tabs.py 就會有
+out/
+__pycache__/
+*.pyc

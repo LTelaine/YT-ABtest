@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>醍醐WAY 觀眾地圖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-in">
+    <a class="wordmark" href="#/map">醍醐WAY<span>觀眾地圖</span></a>
+    <nav class="mainnav">
+      <a href="#/map" data-nav="map">觀眾地圖</a>
+      <a href="#/cases" data-nav="cases">測試案例</a>
+      <a href="#/compare" data-nav="compare">提案比較</a>
+    </nav>
+    <button id="themeBtn" class="themebtn" type="button" aria-live="polite">
+      <span id="themeLabel">Dark</span>
+    </button>
+  </div>
+  <div class="site-sub">
+    <span id="asOf">—</span>
+    <details id="syncInfo" class="sync">
+      <summary>同步資訊</summary>
+      <div id="syncBody"></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ══════════════════════════ 觀眾地圖 ══════════════════════════ -->
+<section id="view-map" class="view">
+  <div class="showrail" id="showRail"></div>
+
+  <div class="maplayout">
+    <div class="mapcanvas">
+      <svg id="orbit" viewBox="0 0 760 620" role="img" aria-label="觀眾特性軌道圖"></svg>
+      <p class="maphint" id="mapHint"></p>
+    </div>
+
+    <aside class="readpane" id="readPane"></aside>
+  </div>
+
+  <div class="listfallback">
+    <h3>所有觀察（清單）</h3>
+    <div id="obsList"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 測試案例 ══════════════════════════ -->
+<section id="view-cases" class="view">
+  <div id="caseDetail"></div>
+
+  <div id="caseBrowser">
+    <div class="pagehead">
+      <h2>測試案例</h2>
+      <p class="denom" id="caseDenom"></p>
+    </div>
+    <div class="filters">
+      <label>搜尋<input type="search" id="fQ" placeholder="標題或縮圖文案"></label>
+      <label>節目<select id="fGroup"><option value="">全部</option></select></label>
+      <label>判定<select id="fVerdict"><option value="">全部</option></select></label>
+      <label>參考等級<select id="fRef"><option value="">全部</option></select></label>
+      <label>測試範圍<select id="fScope"><option value="">全部</option></select></label>
+      <label class="inline"><input type="checkbox" id="fClean">排除變因太多</label>
+      <button type="button" id="fReset" class="linkbtn">清除</button>
+    </div>
+    <p class="count" id="caseCount"></p>
+    <div id="caseList"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 提案比較 ══════════════════════════ -->
+<section id="view-compare" class="view">
+  <div class="pagehead">
+    <h2>提案比較</h2>
+    <p class="denom">依標題與縮圖文案比對；上傳的圖片只做並排檢視，不參與比對。</p>
+  </div>
+
+  <div class="cmpshow">
+    <label>節目<select id="cGroup"></select></label>
+    <label>集數<input id="cEp" placeholder="EP248（選填）"></label>
+    <button type="button" id="cClear" class="linkbtn">清空草稿</button>
+  </div>
+
+  <div class="cmpgrid" id="cmpGrid"></div>
+
+  <div class="cmpactions">
+    <button type="button" id="cRun" class="primary">查看相關案例</button>
+  </div>
+
+  <div id="cmpOut"></div>
+</section>
+
+</main>
+
+  <!-- 依據彈窗：從下往上展開，點觀察不用再捲到區塊底下 -->
+  <div class="sheetwrap" id="sheetWrap" hidden>
+    <div class="sheet-back" id="sheetBack"></div>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker" id="sheetKicker">依據</p>
+          <h3 class="sheet-title" id="sheetTitle"></h3>
+        </div>
+        <button type="button" class="sheet-x" id="sheetX" aria-label="關閉">關閉</button>
+      </header>
+      <div class="sheet-body" id="sheetBody"></div>
+    </section>
+  </div>
+
+<footer class="site-foot">
+  <p>資料來源：A/B 測試決策追蹤表。所有比對在瀏覽器內完成，草稿與圖片不會送出。</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
